@@ -1,7 +1,7 @@
 # 3D Online Chess
 
-<img width="800" height="450" alt="1" src="https://github.com/user-attachments/assets/cd8afc53-0d14-47c0-b82f-994505f8bd1c" />
-<img width="800" height="450" alt="2" src="https://github.com/user-attachments/assets/f61b219e-b6b2-4518-8f16-898ff383c645" />
+<img width="800" height="398" alt="1" src="https://github.com/user-attachments/assets/aaef69a6-31bf-4e20-a7a9-fdb89054682f" />
+<img width="800" height="398" alt="2" src="https://github.com/user-attachments/assets/761e578d-0667-450a-89cb-f5544af68eba" />
 
 [Live Demo](https://3d-online-chess.vercel.app/)
 ## Screenshots
