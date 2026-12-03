@@ -84,11 +84,11 @@ body{
     flex-direction: column;
     gap: 8px;
     padding: 10px 12px;
-    border-radius: 14px;
-    border: 1px solid rgba(255,255,255,0.12);
-    background: rgba(0,0,0,0.55);
-    backdrop-filter: blur(12px);
-    box-shadow: 0 14px 40px rgba(0,0,0,0.55);
+    border-radius: 4px;
+    border: 2px solid #352a20;
+    background: #eadfc9;
+    backdrop-filter: none;
+    box-shadow: 1px 1px 0 #75614d;
     pointer-events: none;
     min-width: 180px;
 }
@@ -100,9 +100,9 @@ body{
 }
 .chess-clock .clock-name{
     font-size: 11px;
-    letter-spacing: 4px;
+    letter-spacing: 2px;
     text-transform: uppercase;
-    color: rgba(220, 225, 235, 0.7);
+    color: #756858;
     max-width: 120px;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -112,16 +112,16 @@ body{
     font-size: 18px;
     font-weight: 800;
     letter-spacing: 2px;
-    color: rgba(245, 247, 250, 0.96);
-    text-shadow: 0 0 18px rgba(var(--def-r), var(--def-g), var(--def-b), 0.22);
+    color: #352a20;
+    text-shadow: none;
 }
 .chess-clock.running-white .clock-white .clock-time{
-    color: rgba(var(--done-r), var(--done-g), var(--done-b), 1);
-    text-shadow: 0 0 22px rgba(var(--done-r), var(--done-g), var(--done-b), 0.35);
+    color: #8b4f2f;
+    text-shadow: none;
 }
 .chess-clock.running-black .clock-black .clock-time{
-    color: rgba(var(--done-r), var(--done-g), var(--done-b), 1);
-    text-shadow: 0 0 22px rgba(var(--done-r), var(--done-g), var(--done-b), 0.35);
+    color: #8b4f2f;
+    text-shadow: none;
 }
 
 
@@ -2227,4 +2227,506 @@ a *{
     .auth-back-btn{
         width: 100%;
     }
+}
+
+.menu.menu-main{
+    --menu-ink: #352a20;
+    --menu-panel: #eadfc9;
+    --menu-tile: #f4ead8;
+    --menu-edge: #75614d;
+    background: var(--menu-panel);
+    backdrop-filter: none;
+    border: 2px solid var(--menu-ink);
+    border-radius: 4px;
+    box-shadow: 8px 8px 0 rgba(32, 25, 19, 0.55);
+    animation: menuEntrance 0.45s ease-out 0.15s forwards;
+}
+
+.menu.menu-main:empty{
+    display: none;
+}
+
+.menu.menu-main::after{
+    display: none;
+}
+
+.menu.menu-main .menu-title{
+    color: var(--menu-ink);
+    text-shadow: none;
+    animation: titleEntrance 0.45s ease-out 0.25s forwards;
+}
+
+.menu.menu-main .menu-subtitle{
+    color: #756858;
+}
+
+.menu.menu-main .menu-option-card{
+    border: 2px solid var(--menu-ink);
+    border-radius: 4px;
+    background: var(--menu-tile);
+    box-shadow: 4px 4px 0 var(--menu-edge);
+    transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+
+.menu.menu-main .menu-option-card::before,
+.menu.menu-main .menu-option-highlight,
+.menu.menu-main .menu-btn::before,
+.menu.menu-main .menu-btn::after{
+    display: none;
+}
+
+.menu.menu-main .menu-option-card:hover{
+    transform: translateY(-2px);
+    border-color: var(--menu-ink);
+    background: #fff5e3;
+    box-shadow: 6px 6px 0 var(--menu-edge);
+}
+
+.menu.menu-main .menu-option-card:active{
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 var(--menu-edge);
+}
+
+.menu.menu-main .menu-option-overline,
+.menu.menu-main .menu-option-desc{
+    color: #65584b;
+}
+
+.menu.menu-main .menu-option-card .label{
+    color: var(--menu-ink);
+    text-shadow: none;
+}
+
+.menu.menu-main .menu-footnote{
+    color: #756858;
+}
+
+.menu.menu-main ~ .profile-btn{
+    background: var(--menu-panel, #eadfc9);
+    border: 2px solid var(--menu-ink, #352a20);
+    border-radius: 4px;
+    box-shadow: 4px 4px 0 rgba(32, 25, 19, 0.55);
+    backdrop-filter: none;
+}
+
+.menu.menu-main ~ .profile-btn svg{
+    color: var(--menu-ink, #352a20);
+    filter: none;
+}
+
+.menu.menu-main ~ .profile-btn:hover{
+    background: #fff5e3;
+    border-color: var(--menu-ink, #352a20);
+    box-shadow: 5px 5px 0 rgba(32, 25, 19, 0.55);
+    transform: translate(-1px, -1px);
+}
+
+.menu.menu-main ~ .profile-btn:hover svg{
+    color: var(--menu-ink, #352a20);
+    filter: none;
+}
+
+.menu.menu-main ~ .profile-btn:active{
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 rgba(32, 25, 19, 0.55);
+}
+
+.menu:not(.menu-main){
+    --menu-ink: #352a20;
+    --menu-panel: #eadfc9;
+    --menu-tile: #f4ead8;
+    --menu-edge: #75614d;
+    --menu-muted: #756858;
+    background: var(--menu-panel);
+    backdrop-filter: none;
+    border: 2px solid var(--menu-ink);
+    border-radius: 4px;
+    box-shadow: 8px 8px 0 rgba(32, 25, 19, 0.55);
+    color: var(--menu-ink);
+    animation: menuEntrance 0.45s ease-out 0.15s forwards;
+}
+
+.menu:not(.menu-main).menu::after{
+    display: none;
+}
+
+.menu:not(.menu-main) .title,
+.menu:not(.menu-main) .create-title,
+.menu:not(.menu-main) .create-subtitle,
+.menu:not(.menu-main) .lobby-title,
+.menu:not(.menu-main) .join-title,
+.menu:not(.menu-main) .profile-title,
+.menu:not(.menu-main) .auth-title{
+    color: var(--menu-ink);
+    text-shadow: none;
+    animation: none;
+    opacity: 1;
+    transform: none;
+}
+
+.menu:not(.menu-main) .create-description,
+.menu:not(.menu-main) .lobby-subtitle,
+.menu:not(.menu-main) .join-subtitle,
+.menu:not(.menu-main) .profile-subtitle,
+.menu:not(.menu-main) .auth-subtitle,
+.menu:not(.menu-main) .create-hint,
+.menu:not(.menu-main) .lobby-room-code-label,
+.menu:not(.menu-main) .join-code-label,
+.menu:not(.menu-main) .profile-section-label,
+.menu:not(.menu-main) .auth-label{
+    color: var(--menu-muted);
+}
+
+.menu:not(.menu-main) .menu-close-btn{
+    background: var(--menu-tile);
+    border: 2px solid var(--menu-ink);
+    border-radius: 4px;
+    color: var(--menu-ink);
+    box-shadow: 3px 3px 0 var(--menu-edge);
+}
+
+.menu:not(.menu-main) .menu-close-btn:hover{
+    background: #fff5e3;
+    border-color: var(--menu-ink);
+    color: var(--menu-ink);
+    box-shadow: 4px 4px 0 var(--menu-edge);
+    transform: translate(-1px, -1px);
+}
+
+.menu:not(.menu-main) .menu-close-btn:active{
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--menu-edge);
+}
+
+.menu:not(.menu-main) .create-section,
+.menu:not(.menu-main) .lobby-room-code-display,
+.menu:not(.menu-main) .lobby-player-card,
+.menu:not(.menu-main) .versus-timer,
+.menu:not(.menu-main) .profile-stat-card{
+    background: var(--menu-tile);
+    border: 2px solid var(--menu-ink);
+    border-radius: 4px;
+    box-shadow: 4px 4px 0 var(--menu-edge);
+}
+
+.menu:not(.menu-main) .create-section::after,
+.menu:not(.menu-main) .lobby-room-code-display::before,
+.menu:not(.menu-main) .lobby-player-card::before,
+.menu:not(.menu-main) .versus-timer::before,
+.menu:not(.menu-main) .join-input-wrapper::before,
+.menu:not(.menu-main) .auth-input-wrapper::before{
+    display: none;
+}
+
+.menu:not(.menu-main) .lobby-room-code-display,
+.menu:not(.menu-main) .lobby-player-card,
+.menu:not(.menu-main) .versus-timer,
+.menu:not(.menu-main) .profile-stat-card{
+    color: var(--menu-ink);
+}
+
+.menu:not(.menu-main) .lobby-room-code-value,
+.menu:not(.menu-main) .player-name,
+.menu:not(.menu-main) .player-role,
+.menu:not(.menu-main) .versus-label,
+.menu:not(.menu-main) .timer-display,
+.menu:not(.menu-main) .timer-label,
+.menu:not(.menu-main) .profile-stat-label,
+.menu:not(.menu-main) .profile-stat-value{
+    color: var(--menu-ink);
+    text-shadow: none;
+}
+
+.menu:not(.menu-main) .lobby-player-card:hover{
+    transform: translateY(-2px);
+    border-color: var(--menu-ink);
+    box-shadow: 6px 6px 0 var(--menu-edge);
+}
+
+.menu:not(.menu-main) .player-avatar,
+.menu:not(.menu-main) .profile-avatar-img,
+.menu:not(.menu-main) .profile-avatar-preset{
+    border: 2px solid var(--menu-ink);
+    border-radius: 4px;
+    box-shadow: 3px 3px 0 var(--menu-edge);
+}
+
+.menu:not(.menu-main) .profile-avatar-img,
+.menu:not(.menu-main) .profile-avatar-preset{
+    background: var(--menu-tile);
+}
+
+.menu:not(.menu-main) .profile-avatar-preset:hover,
+.menu:not(.menu-main) .profile-avatar-preset.selected{
+    border-color: var(--menu-ink);
+    box-shadow: 4px 4px 0 var(--menu-edge);
+    transform: none;
+}
+
+.menu:not(.menu-main) .status-indicator{
+    background: var(--menu-panel);
+    border: 2px solid var(--menu-ink);
+    border-radius: 4px;
+    color: var(--menu-ink);
+    box-shadow: none;
+}
+
+.menu:not(.menu-main) .lobby-player-card.is-ready .status-indicator{
+    background: #dce7cb;
+    border-color: #586b48;
+    color: #344329;
+    box-shadow: none;
+}
+
+.menu:not(.menu-main) .lobby-player-card[data-ready="false"] .status-indicator{
+    background: #f0ddd2;
+    border-color: #995d49;
+    color: #744134;
+}
+
+.menu:not(.menu-main) .versus-timer{
+    border-radius: 4px;
+    animation: none;
+}
+
+.menu:not(.menu-main) .timer-active .versus-timer{
+    border-color: var(--menu-ink);
+    box-shadow: 4px 4px 0 var(--menu-edge);
+}
+
+.menu:not(.menu-main) .menu-btn,
+.menu:not(.menu-main) .create-btn,
+.menu:not(.menu-main) .join-paste-btn,
+.menu:not(.menu-main) .join-submit-btn,
+.menu:not(.menu-main) .lobby-copy-btn,
+.menu:not(.menu-main) .lobby-exit-btn,
+.menu:not(.menu-main) .profile-avatar-change-btn{
+    background: var(--menu-tile);
+    background-image: none;
+    border: 2px solid var(--menu-ink);
+    border-radius: 4px;
+    color: var(--menu-ink);
+    box-shadow: 4px 4px 0 var(--menu-edge);
+    backdrop-filter: none;
+    text-shadow: none;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+
+.menu:not(.menu-main) .menu-btn::before,
+.menu:not(.menu-main) .menu-btn::after,
+.menu:not(.menu-main) .create-btn::before,
+.menu:not(.menu-main) .create-btn::after{
+    display: none;
+}
+
+.menu:not(.menu-main) .menu-btn:hover,
+.menu:not(.menu-main) .create-btn:hover,
+.menu:not(.menu-main) .join-paste-btn:hover,
+.menu:not(.menu-main) .join-submit-btn:hover,
+.menu:not(.menu-main) .lobby-copy-btn:hover,
+.menu:not(.menu-main) .lobby-exit-btn:hover,
+.menu:not(.menu-main) .profile-avatar-change-btn:hover{
+    background: #fff5e3;
+    background-image: none;
+    border-color: var(--menu-ink);
+    color: var(--menu-ink);
+    box-shadow: 6px 6px 0 var(--menu-edge);
+    transform: translateY(-2px);
+}
+
+.menu:not(.menu-main) .menu-btn:active,
+.menu:not(.menu-main) .create-btn:active,
+.menu:not(.menu-main) .join-paste-btn:active,
+.menu:not(.menu-main) .join-submit-btn:active,
+.menu:not(.menu-main) .lobby-copy-btn:active,
+.menu:not(.menu-main) .lobby-exit-btn:active,
+.menu:not(.menu-main) .profile-avatar-change-btn:active{
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 var(--menu-edge);
+}
+
+.menu:not(.menu-main) .create-btn.selected,
+.menu:not(.menu-main) .lobby-copy-btn.is-active,
+.menu:not(.menu-main) .join-paste-btn.is-active,
+.menu:not(.menu-main) .join-submit-btn.is-active,
+.menu:not(.menu-main) .auth-submit-btn.is-active,
+.menu:not(.menu-main) .profile-save-btn.is-active{
+    background: #d8c5a5;
+    background-image: none;
+    border-color: var(--menu-ink);
+    color: var(--menu-ink);
+    box-shadow: 4px 4px 0 var(--menu-edge);
+    transform: none;
+}
+
+.menu:not(.menu-main) .piece-color-hex,
+.menu:not(.menu-main) .join-input-wrapper,
+.menu:not(.menu-main) .auth-input-wrapper{
+    background: #fff7e8;
+    border: 2px solid var(--menu-ink);
+    border-radius: 4px;
+    box-shadow: 3px 3px 0 var(--menu-edge);
+}
+
+.menu:not(.menu-main) .piece-color-hex,
+.menu:not(.menu-main) .join-code-input,
+.menu:not(.menu-main) .auth-input{
+    color: var(--menu-ink);
+}
+
+.menu:not(.menu-main) .join-code-input::placeholder,
+.menu:not(.menu-main) .auth-input::placeholder{
+    color: #827463;
+}
+
+.menu:not(.menu-main) .piece-color-hex:focus,
+.menu:not(.menu-main) .join-input-wrapper:focus-within,
+.menu:not(.menu-main) .auth-input-wrapper:focus-within{
+    outline: none;
+    border-color: var(--menu-ink);
+    box-shadow: inset 0 0 0 2px var(--menu-edge), 3px 3px 0 var(--menu-edge);
+}
+
+.menu:not(.menu-main) .auth-error{
+    background: #f0ddd2;
+    border: 2px solid #995d49;
+    border-radius: 4px;
+    color: #744134;
+}
+
+.menu:not(.menu-main) .create-done-btn,
+.menu:not(.menu-main) .lobby-ready-btn,
+.menu:not(.menu-main) .auth-submit-btn,
+.menu:not(.menu-main) .profile-save-btn{
+    background: #d8c5a5;
+    background-image: none;
+    border: 2px solid var(--menu-ink);
+    border-radius: 4px;
+    color: var(--menu-ink);
+    box-shadow: 4px 4px 0 var(--menu-edge);
+    backdrop-filter: none;
+}
+
+.menu:not(.menu-main) .create-done-btn:hover,
+.menu:not(.menu-main) .lobby-ready-btn:hover,
+.menu:not(.menu-main) .auth-submit-btn:hover,
+.menu:not(.menu-main) .profile-save-btn:hover{
+    background: #e4d3b5;
+    background-image: none;
+    border-color: var(--menu-ink);
+    box-shadow: 6px 6px 0 var(--menu-edge);
+}
+
+.menu:not(.menu-main) .create-done-btn .label,
+.menu:not(.menu-main) .lobby-ready-btn .label,
+.menu:not(.menu-main) .auth-submit-btn .label,
+.menu:not(.menu-main) .profile-save-btn .label,
+.menu:not(.menu-main) .create-done-btn:hover .label,
+.menu:not(.menu-main) .lobby-ready-btn:hover .label{
+    color: var(--menu-ink);
+    text-shadow: none;
+}
+
+.menu:not(.menu-main) .lobby-exit-btn{
+    background: #7b4634;
+    border-color: #4a2d23;
+    color: #fff1df;
+}
+
+.menu:not(.menu-main) .lobby-exit-btn:hover{
+    background: #925b43;
+    border-color: #4a2d23;
+    color: #fff1df;
+}
+
+.menu:not(.menu-main) ~ .profile-btn{
+    background: var(--menu-panel, #eadfc9);
+    border: 2px solid var(--menu-ink, #352a20);
+    border-radius: 4px;
+    box-shadow: 4px 4px 0 rgba(32, 25, 19, 0.55);
+    backdrop-filter: none;
+}
+
+.menu:not(.menu-main) ~ .profile-btn svg{
+    color: var(--menu-ink, #352a20);
+    filter: none;
+}
+
+.menu:not(.menu-main) ~ .profile-btn:hover{
+    background: #fff5e3;
+    border-color: var(--menu-ink, #352a20);
+    box-shadow: 5px 5px 0 rgba(32, 25, 19, 0.55);
+    transform: translate(-1px, -1px);
+}
+
+.menu:not(.menu-main) ~ .profile-btn:hover svg{
+    color: var(--menu-ink, #352a20);
+    filter: none;
+}
+
+.menu:not(.menu-main) ~ .profile-btn:active{
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 rgba(32, 25, 19, 0.55);
+}
+
+.menu:not(.menu-main) .label,
+.menu:not(.menu-main) .create-btn .label{
+    color: var(--menu-ink);
+    text-shadow: none;
+}
+
+.menu.menu-lobby .lobby-subtitle{
+    color: #514237;
+    font-size: 16px;
+    letter-spacing: 3px;
+    line-height: 1.4;
+}
+
+.menu.menu-lobby .lobby-room-code-label{
+    color: #514237;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+.menu.menu-lobby .lobby-room-code-value{
+    font-size: 28px;
+    letter-spacing: 6px;
+}
+
+.menu.menu-lobby .player-role{
+    color: #65584b;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.menu.menu-lobby .player-name{
+    color: var(--menu-ink);
+    font-size: 18px;
+    letter-spacing: 2px;
+}
+
+.menu.menu-lobby .status-indicator{
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.menu.menu-lobby .versus-label{
+    color: #514237;
+    font-size: 20px;
+    letter-spacing: 4px;
+}
+
+.menu.menu-lobby .timer-display{
+    font-size: 30px;
+    letter-spacing: 2px;
+}
+
+.menu.menu-lobby .timer-label{
+    color: #514237;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    line-height: 1.4;
 }
