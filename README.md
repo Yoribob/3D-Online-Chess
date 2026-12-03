@@ -3,27 +3,25 @@
 <img width="800" height="450" alt="1" src="https://github.com/user-attachments/assets/cd8afc53-0d14-47c0-b82f-994505f8bd1c" />
 <img width="800" height="450" alt="2" src="https://github.com/user-attachments/assets/f61b219e-b6b2-4518-8f16-898ff383c645" />
 
-### Real-time 3D multiplayer chess in the browser. Create a room, share it with a friend, and play.
-
 [Live Demo](https://3d-online-chess.vercel.app/)
 ## Screenshots
 ### Authentication/Registration
-<img width="1919" height="954" alt="image" src="https://github.com/user-attachments/assets/6f9eff74-f280-41c4-9158-66e02868907f" />
+<img width="1918" height="959" alt="image" src="https://github.com/user-attachments/assets/3135b2ce-5ad4-4f6a-b098-03fbdfab2a54" />
 
 ### Menu
-<img width="1919" height="990" alt="image" src="https://github.com/user-attachments/assets/ba61729b-0050-4518-96de-b90e77d788c3" />
+<img width="1917" height="958" alt="image" src="https://github.com/user-attachments/assets/d638c818-f3fb-43b8-badd-ea1cfe3543d9" />
 
 ### Profile
-<img width="1919" height="990" alt="image" src="https://github.com/user-attachments/assets/f9c169bb-005c-4949-b135-61090c38c192" />
+<img width="1917" height="957" alt="image" src="https://github.com/user-attachments/assets/9d83a7ce-2e8b-4aa4-b5d9-08a263954437" />
 
 ### Lobby(Room) Settings
-<img width="1919" height="990" alt="image" src="https://github.com/user-attachments/assets/b0b4ca53-4c27-43a3-ac23-f190c83ed32c" />
+<img width="1917" height="957" alt="image" src="https://github.com/user-attachments/assets/8cd09357-26d5-4069-ad63-6def4a9bdbc9" />
 
 ### Lobby
-<img width="1917" height="988" alt="image" src="https://github.com/user-attachments/assets/c77b7f2a-3de5-47cf-a33a-62a3a73d6c84" />
+<img width="1917" height="959" alt="image" src="https://github.com/user-attachments/assets/8c9db766-2902-40da-b627-30e4b7103eda" />
 
 ### Different visual theme
-<img width="1398" height="855" alt="image" src="https://github.com/user-attachments/assets/00f442b2-7260-462c-87fa-a1f3b4d5456d" />
+<img width="1916" height="954" alt="image" src="https://github.com/user-attachments/assets/cf2f6d25-242e-4309-bf23-588d52976199" />
 
 
 
@@ -76,8 +74,8 @@ Once a move is accepted, the server updates the game and uses Socket.IO (WebSock
 
 ## Future Improvements
 - Profile icons save on cloud instead of being stored locally
-- UI improvement towards more hand-drawn style
 - Ranked system
+- Optimize rendering 3D scene
 
 ## AI Usage
 AI tools were used during development for:
